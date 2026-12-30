@@ -3,6 +3,7 @@ app/__init__.py
 app/main.py
 app/workflow.py
 app/ai/__init__.py
+app/ai/agent.py
 app/api/__init__.py
 app/db/__init__.py
 app/detect/__init__.py
