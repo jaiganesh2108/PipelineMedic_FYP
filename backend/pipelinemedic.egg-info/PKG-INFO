@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: pipelinemedic
+Version: 0.1.0
+Summary: Open-source self-healing data and AI pipeline platform
+Requires-Python: >=3.10
+Requires-Dist: fastapi
+Requires-Dist: uvicorn[standard]
+Requires-Dist: sqlalchemy
+Requires-Dist: psycopg[binary]
+Requires-Dist: alembic
+Requires-Dist: pydantic-settings
+Requires-Dist: python-dotenv
+Requires-Dist: pandas
+Requires-Dist: prefect
+Requires-Dist: httpx
+Requires-Dist: openai
+Requires-Dist: tenacity
+Requires-Dist: sqlglot
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-asyncio; extra == "dev"
+Requires-Dist: httpx; extra == "dev"
+Requires-Dist: ruff; extra == "dev"

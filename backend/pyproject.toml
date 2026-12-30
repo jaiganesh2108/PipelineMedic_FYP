@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipelinemedic"
+version = "0.1.0"
+description = "Open-source self-healing data and AI pipeline platform"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "alembic",
+    "pydantic-settings",
+    "python-dotenv",
+    "pandas",
+    "prefect",
+    "httpx",
+    "openai",
+    "tenacity",
+    "sqlglot"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+    "ruff"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
