@@ -49,3 +49,21 @@ class Agent:
 
     def draft(self, pipeline, spec, sql, error, inputs, feedback="") -> FixDraft | None:
         schema = {t: {c: str(f[c].dtype) for c in f.columns} for t, f in inputs.items()}
+        names = {n.lower() for t, f in inputs.items() for n in (t, *f.columns)}
+        self.hidden = {v for f in inputs.values() for c in f.select_dtypes(exclude=["number", "bool"]).columns
+                       for v in f[c].dropna().astype(str).unique() if len(v) >= 3 and v.lower() not in names}
+        notes = [r["text"] for r in self.db.all(select(instructions).where(instructions.c.active.is_(True)))]
+        request = prompts.fix_request(pipeline, spec, sql, error, schema, notes, feedback)
+        try:
+            return self._ask("fix", prompts.FIXER, request, FixDraft)
+        except (json.JSONDecodeError, ValidationError):
+            return None  # answers in the wrong format are discarded
+
+    def review(self, original_sql: str, new_sql: str, error: str) -> dict:
+        user = (f"Original:\n<data>\n{original_sql}\n</data>\nError:\n<data>\n{error[:1000]}\n</data>\n"
+                f"Proposed:\n<data>\n{new_sql}\n</data>")
+        try:
+            return self._ask("review", prompts.REVIEWER, user, Review).model_dump()
+        except (json.JSONDecodeError, ValidationError, AIUnavailable) as problem:
+            return {"approve": False, "concerns": [f"review unavailable: {type(problem).__name__}"]}
+       
