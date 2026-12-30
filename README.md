@@ -144,7 +144,7 @@ We will report correct fixes, wrong fixes that passed the checks, recovery time 
 Not chosen yet.
 
 ---
-
+``` project structure
 pipelinemedic/
 ├── README.md
 ├── .env.example
@@ -183,5 +183,7 @@ pipelinemedic/
 │   └── src/{pages,components,api}/
 ├── tests/{unit,integration}/
 └── docs/                        # architecture, API, decisions, report
+
+```
 
 --- 
