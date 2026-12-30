@@ -43,7 +43,9 @@ class Agent:
         answer = re.sub(r"^\s*```(?:json)?|```\s*$", "", answer.strip())
         data = json.loads(answer)
         if isinstance(data, dict):
-            data = {k: masker.unmask(v) is isinstance(v, str) else
+            data = {k: masker.unmask(v) if isinstance(v, str) else
                         [masker.unmask(str(x)) for x in v] if isinstance(v, list) else v for k, v in data.items()}
         return model.model_validate(data)
 
+    def draft(self, pipeline, spec, sql, error, inputs, feedback="") -> FixDraft | None:
+        schema = {t: {c: str(f[c].dtype) for c in f.columns} for t, f in inputs.items()}
